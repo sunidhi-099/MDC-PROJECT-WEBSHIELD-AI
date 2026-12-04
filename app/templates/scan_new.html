@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Scan configuration{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">Scan configuration</h1><p class="text-secondary">{{ t.name }} · <span class="break">{{ t.url }}</span></p>
+<form method="post" class="card ws-card"><div class="card-body p-4">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="mb-3"><label class="form-label" for="profile">Scan profile</label>
+    <select class="form-select" id="profile" name="profile">{% for k, p in profiles.items() %}<option value="{{ k }}" {{ 'selected' if k=='standard' }}>{{ k|title }} — {{ p.label }}</option>{% endfor %}</select>
+    <div class="form-text">The agent will still skip any check that is irrelevant to the discovered attack surface.</div></div>
+  <h2 class="h6 mt-4">Limits <span class="text-secondary fw-normal small">(blank = profile default; server enforces hard maximums)</span></h2>
+  <div class="row g-3">
+    {% for name, label, hint in [('max_depth','Crawl depth','0-4'),('max_pages','Max pages','1-150'),('max_requests','Max requests','10-1000'),('max_params','Max parameters to test','0-40'),('timeout','Request timeout (s)','2-20'),('min_interval','Seconds between requests','≥ 0.1 (rate limit)'),('max_duration','Max duration (s)','30-900')] %}
+    <div class="col-6 col-md-3"><label class="form-label" for="{{ name }}">{{ label }}</label><input class="form-control" id="{{ name }}" name="{{ name }}" type="number" step="any" placeholder="{{ hint }}"></div>
+    {% endfor %}
+  </div>
+  <div class="form-check mt-3"><input class="form-check-input" type="checkbox" id="robots" name="respect_robots" checked><label class="form-check-label" for="robots">Respect robots.txt</label></div>
+  <div class="mt-3"><label class="form-label" for="seeds">Seed URLs (optional, one per line)</label><textarea class="form-control mono" id="seeds" name="seed_urls" rows="3" placeholder="{{ t.url.rstrip('/') }}/rest/products/search?q=test"></textarea><div class="form-text">Extra in-scope entry points, useful for JavaScript-heavy sites whose API endpoints the crawler cannot discover by itself.</div></div>
+  <div class="alert alert-secondary mt-4 small mb-3">Only safe, non-destructive requests are sent. No exploitation, brute force, denial-of-service or data extraction. POST forms are not submitted.</div>
+  <button class="btn btn-info">Start scan</button> <a class="btn btn-outline-secondary" href="{{ url_for('targets.detail', target_id=t.id) }}">Back</a>
+</div></form>
+{% endblock %}

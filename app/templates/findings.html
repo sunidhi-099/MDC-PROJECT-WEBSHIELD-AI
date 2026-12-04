@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import scan_tabs %}
+{% block title %}Findings · {{ scan.scan_uid }}{% endblock %}
+{% block content %}
+<h1 class="h3">{{ scan.scan_uid }} · Vulnerability findings</h1>
+{{ scan_tabs(scan, 'findings') }}
+<form method="get" class="row g-2 mb-3">
+  <div class="col-auto"><select class="form-select form-select-sm" name="severity" aria-label="Severity filter"><option value="">All severities</option>{% for s in ['critical','high','medium','low','info'] %}<option value="{{ s }}" {{ 'selected' if sev_f==s }}>{{ s }}</option>{% endfor %}</select></div>
+  <div class="col-auto"><select class="form-select form-select-sm" name="status" aria-label="Status filter"><option value="">All statuses</option>{% for s in ['confirmed','potential','informational','not_verified','false_positive'] %}<option value="{{ s }}" {{ 'selected' if status_f==s }}>{{ s|replace('_',' ') }}</option>{% endfor %}</select></div>
+  <div class="col-auto"><button class="btn btn-sm btn-outline-info">Filter</button></div>
+</form>
+<div class="card ws-card"><div class="card-body table-responsive">
+{% if findings %}<table class="table align-middle"><thead><tr><th>#</th><th>Severity</th><th>Finding</th><th>Target / parameter</th><th>Status</th><th>Conf.</th><th>ML</th></tr></thead><tbody>
+{% for f in findings %}<tr><td>{{ f.priority_rank }}</td><td><span class="badge sev-{{ f.severity }}">{{ f.severity|upper }}</span></td><td><a href="{{ url_for('scans.finding_detail', finding_id=f.id) }}">{{ f.title }}</a><div class="small text-secondary">{{ f.finding_uid }} · {{ f.cwe or '' }}</div></td>
+<td class="break small">{{ f.target_url }}{% if f.parameter %}<br>param: <code>{{ f.parameter }}</code>{% endif %}</td><td><span class="badge st-{{ f.verification_status }}">{{ f.verification_status|replace('_',' ') }}</span></td><td>{{ '%.2f'|format(f.confidence) }}</td>
+<td>{% if f.ml %}<span class="badge sev-{{ f.ml.predicted_label }}">{{ f.ml.predicted_label }}</span>{% else %}-{% endif %}</td></tr>{% endfor %}</tbody></table>
+{% else %}<p class="text-secondary mb-0">{% if scan.is_active %}Scan still running…{% else %}No findings match.{% endif %}</p>{% endif %}
+</div></div>
+{% endblock %}

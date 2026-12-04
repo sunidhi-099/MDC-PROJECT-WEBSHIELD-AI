@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import sev, status %}
+{% block title %}{{ f.title }}{% endblock %}
+{% block content %}
+<p class="small"><a href="{{ url_for('scans.findings', scan_id=scan.id) }}">&larr; {{ scan.scan_uid }} findings</a></p>
+<h1 class="h3">{{ sev(f.severity) }} {{ f.title }}</h1>
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card ws-card mb-3"><div class="card-body"><h2 class="h6">Evidence</h2><pre class="evidence mono small mb-0">{{ f.evidence }}</pre></div></div>
+    <div class="card ws-card mb-3"><div class="card-body"><h2 class="h6">Remediation</h2><p class="mb-0">{{ f.remediation }}</p></div></div>
+    <div class="card ws-card"><div class="card-body"><h2 class="h6">Triage (human review)</h2>
+      <form method="post" action="{{ url_for('scans.finding_status', finding_id=f.id) }}" class="d-flex gap-2"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <select class="form-select form-select-sm w-auto" name="status" aria-label="Verification status">{% for s in ['confirmed','potential','informational','not_verified','false_positive'] %}<option value="{{ s }}" {{ 'selected' if f.verification_status==s }}>{{ s|replace('_',' ') }}</option>{% endfor %}</select>
+        <button class="btn btn-sm btn-outline-info">Update</button></form>
+      <div class="form-text">Marking a finding as false positive removes it from reports and dashboard counts.</div></div></div>
+  </div>
+  <div class="col-lg-4"><div class="card ws-card"><div class="card-body"><dl class="small mb-0">
+    <dt>Finding ID</dt><dd>{{ f.finding_uid }}</dd><dt>Category</dt><dd>{{ f.category }}</dd>
+    <dt>Target</dt><dd class="break">{{ f.target_url }}</dd>{% if f.parameter %}<dt>Parameter</dt><dd><code>{{ f.parameter }}</code></dd>{% endif %}
+    <dt>Verification status</dt><dd>{{ status(f.verification_status) }}</dd><dt>Confidence</dt><dd>{{ '%.2f'|format(f.confidence) }}</dd>
+    <dt>Detection method</dt><dd>{{ f.detection_method }}</dd><dt>CWE</dt><dd>{{ f.cwe or '-' }}</dd><dt>OWASP</dt><dd>{{ f.owasp or '-' }}</dd>
+    <dt>Detected at</dt><dd>{{ f.timestamp }}</dd><dt>Priority</dt><dd>#{{ f.priority_rank }} (score {{ f.priority_score }})</dd>
+    <dt>ML risk (decision support)</dt><dd>{% if f.ml %}{{ sev(f.ml.predicted_label) }} {{ '%.0f'|format(f.ml.confidence*100) }}% · {{ f.ml.agreement|replace('_',' ') }}{% else %}not available{% endif %}</dd></dl></div></div></div>
+</div>
+{% endblock %}

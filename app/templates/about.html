@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h1 class="h3">About WebShield AI</h1>
+<p class="lead text-secondary">An agentic AI-powered web application vulnerability scanner for automated security assessment — a B.Tech CSE Major Development Course project.</p>
+<div class="row g-3">
+  <div class="col-md-6"><div class="card ws-card h-100"><div class="card-body"><h2 class="h6">Architecture</h2><ol class="small mb-0"><li>Validation &amp; SSRF guard</li><li>Authorization &amp; scope lock</li><li>Scope-bound crawler</li><li>Agentic check selection ({{ 'LangGraph' if have_langgraph else 'sequential engine' }})</li><li>Safe vulnerability checks</li><li>Normalization → ML risk classification → prioritization</li><li>PDF / JSON report</li></ol></div></div></div>
+  <div class="col-md-6"><div class="card ws-card h-100"><div class="card-body"><h2 class="h6">Honest limitations</h2><ul class="small mb-0"><li>No JavaScript execution: SPAs are only partially crawled.</li><li>XSS is detected by response parsing, not browser execution.</li><li>ML model is trained on synthetic data and only assists; rule severity is authoritative.</li><li>Automated scanning never proves a site is secure.</li></ul></div></div></div>
+</div>
+<p class="small text-secondary mt-3">Use only on systems you own or are explicitly authorized to test.</p>
+{% endblock %}

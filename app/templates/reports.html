@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Report history</h1>
+<div class="card ws-card"><div class="card-body table-responsive">
+{% if reports %}<table class="table align-middle"><thead><tr><th>Report</th><th>Scan</th><th>Generated</th><th></th></tr></thead><tbody>
+{% for r in reports %}<tr><td><a href="{{ url_for('scans.report_view', report_id=r.id) }}">{{ r.report_uid }}</a></td><td>{{ r.scan.scan_uid }}</td><td class="small">{{ r.created_at.strftime('%Y-%m-%d %H:%M') }} UTC</td>
+<td class="text-end"><a class="btn btn-sm btn-outline-info" href="{{ url_for('scans.report_download', report_id=r.id, fmt='pdf') }}">PDF</a> <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('scans.report_download', report_id=r.id, fmt='json') }}">JSON</a></td></tr>{% endfor %}</tbody></table>
+{% else %}<p class="text-secondary mb-0">No reports yet. Open a finished scan and click <em>Generate report</em>.</p>{% endif %}</div></div>
+{% endblock %}

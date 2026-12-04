@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Settings &amp; system status</h1>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card ws-card h-100"><div class="card-body"><h2 class="h6">Account</h2><dl class="small mb-0"><dt>Username</dt><dd>{{ current_user.username }}</dd><dt>E-mail</dt><dd>{{ current_user.email }}</dd><dt>Role</dt><dd>{{ current_user.role }}</dd></dl></div></div></div>
+  <div class="col-lg-6"><div class="card ws-card h-100"><div class="card-body"><h2 class="h6">Server safety limits (cannot be exceeded)</h2><table class="table table-sm small mb-0">{% for k, v in caps.items() %}<tr><td>{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}</table></div></div></div>
+  <div class="col-lg-6"><div class="card ws-card h-100"><div class="card-body"><h2 class="h6">Network policy</h2><ul class="small mb-0">
+    <li>Private / localhost targets: <strong>{{ 'ALLOWED (lab mode)' if lab else 'blocked' }}</strong></li>
+    <li>Documented-authorization (attestation): <strong>{{ 'enabled' if attest else 'disabled' }}</strong></li>
+    <li>Cloud metadata &amp; link-local addresses: always blocked</li><li>TLS certificate verification: always on</li></ul></div></div></div>
+  <div class="col-lg-6"><div class="card ws-card h-100"><div class="card-body"><h2 class="h6">AI components</h2><ul class="small mb-0">
+    <li>Agent engine: <strong>{{ 'LangGraph' if have_langgraph else 'sequential fallback (LangGraph not installed)' }}</strong></li>
+    <li>ML model: <strong>{{ 'trained' if ml.trained else 'NOT trained' }}</strong>{% if ml.trained and ml.metrics %} — accuracy {{ '%.3f'|format(ml.metrics.accuracy) }} on synthetic test data{% endif %}</li></ul></div></div></div>
+</div>
+{% endblock %}

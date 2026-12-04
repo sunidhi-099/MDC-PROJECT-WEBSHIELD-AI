@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import sev, status, scan_tabs %}
+{% block title %}AI risk analysis · {{ scan.scan_uid }}{% endblock %}
+{% block content %}
+<h1 class="h3">{{ scan.scan_uid }} · AI risk analysis</h1>
+{{ scan_tabs(scan, 'risk') }}
+{% if scan.summary %}<div class="card ws-card mb-3"><div class="card-body"><h2 class="h6">Prioritization summary</h2><p class="mb-0">{{ scan.summary }}</p></div></div>{% endif %}
+<div class="alert alert-secondary small">
+  <strong>How to read this:</strong> the <em>rule severity</em> is authoritative. The ML estimate is decision support from a Random Forest trained on <strong>synthetic</strong> data; where it disagrees with the rules, the finding is flagged for human review. Priority score combines severity, confidence and validation status.
+</div>
+{% if ml.trained %}
+<div class="card ws-card mb-3"><div class="card-body"><h2 class="h6">Model evaluation (held-out synthetic test set)</h2>
+  {% set m = ml.metrics %}
+  {% if m %}<div class="row small mb-2"><div class="col-6 col-md-3">Accuracy <strong>{{ '%.3f'|format(m.accuracy) }}</strong></div><div class="col-6 col-md-3">Macro precision <strong>{{ '%.3f'|format(m.macro_precision) }}</strong></div><div class="col-6 col-md-3">Macro recall <strong>{{ '%.3f'|format(m.macro_recall) }}</strong></div><div class="col-6 col-md-3">Macro F1 <strong>{{ '%.3f'|format(m.macro_f1) }}</strong></div></div>
+  <table class="table table-sm w-auto small"><caption class="small">Confusion matrix (rows = true, columns = predicted)</caption><thead><tr><th></th>{% for l in m.labels %}<th>{{ l }}</th>{% endfor %}</tr></thead><tbody>{% for row in m.confusion_matrix %}{% set i = loop.index0 %}<tr><th>{{ m.labels[i] }}</th>{% for v in row %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+  <div class="small text-secondary">{{ m.data_source }}</div>{% endif %}</div></div>
+{% else %}<div class="alert alert-warning">ML model not trained. Run <code>python scripts/train_model.py</code>.</div>{% endif %}
+<div class="card ws-card"><div class="card-body table-responsive">
+{% if findings %}<table class="table align-middle"><thead><tr><th>Rank</th><th>Finding</th><th>Rule severity</th><th>ML estimate</th><th>Agreement</th><th>Status</th><th>Priority</th></tr></thead><tbody>
+{% for f in findings %}<tr><td>{{ f.priority_rank }}</td><td><a href="{{ url_for('scans.finding_detail', finding_id=f.id) }}">{{ f.title }}</a></td><td>{{ sev(f.severity) }}</td>
+<td>{% if f.ml %}{{ sev(f.ml.predicted_label) }} <span class="small text-secondary">{{ '%.0f'|format(f.ml.confidence*100) }}%</span>{% else %}-{% endif %}</td><td class="small">{{ f.ml.agreement|replace('_',' ') if f.ml else '-' }}</td><td>{{ status(f.verification_status) }}</td><td>{{ f.priority_score }}</td></tr>{% endfor %}</tbody></table>
+{% else %}<p class="text-secondary mb-0">No findings to classify.</p>{% endif %}</div></div>
+{% endblock %}

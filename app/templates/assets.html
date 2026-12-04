@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import scan_tabs %}
+{% block title %}Assets · {{ scan.scan_uid }}{% endblock %}
+{% block content %}
+<h1 class="h3">{{ scan.scan_uid }} · Discovered attack surface</h1>
+{{ scan_tabs(scan, 'assets') }}
+{% if limitations %}<div class="alert alert-warning"><strong>Crawl limitations</strong><ul class="mb-0 small">{% for l in limitations %}<li>{{ l }}</li>{% endfor %}</ul></div>{% endif %}
+<div class="mb-3 d-flex flex-wrap gap-2">
+  <a class="btn btn-sm {{ 'btn-info' if not active else 'btn-outline-info' }}" href="{{ url_for('scans.assets', scan_id=scan.id) }}">All</a>
+  {% for t in ['page','form','parameter','endpoint'] %}<a class="btn btn-sm {{ 'btn-info' if active==t else 'btn-outline-info' }}" href="{{ url_for('scans.assets', scan_id=scan.id, type=t) }}">{{ t|title }}s ({{ counts.get(t, 0) }})</a>{% endfor %}
+</div>
+<div class="card ws-card"><div class="card-body table-responsive">
+{% if assets %}<table class="table table-sm align-middle"><thead><tr><th>Type</th><th>Method</th><th>URL</th><th>Status</th><th>Page type</th><th>Parameters</th></tr></thead><tbody>
+{% for a in assets %}<tr><td>{{ a.asset_type }}</td><td>{{ a.method or '-' }}</td><td class="break small">{{ a.url }}</td><td>{{ a.status_code or '-' }}</td><td>{{ a.page_type or '-' }}</td><td class="small">{{ (a.params|fromjson)|join(', ') }}</td></tr>{% endfor %}</tbody></table>
+{% else %}<p class="text-secondary mb-0">No assets discovered{% if scan.is_active %} yet — the crawler is still running{% endif %}.</p>{% endif %}
+</div></div>
+{% endblock %}

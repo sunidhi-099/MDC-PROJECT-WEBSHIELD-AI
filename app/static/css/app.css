@@ -1,0 +1,23 @@
+:root { --ws-bg:#0b1220; --ws-panel:#121b2e; --ws-border:#1f2d47; --ws-accent:#22d3ee; }
+body { background: radial-gradient(1200px 600px at 80% -10%, #0e2a3f 0%, transparent 60%), var(--ws-bg); color:#dbe4f3; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.ws-nav { background: rgba(11,18,32,.92); backdrop-filter: blur(6px); border-bottom:1px solid var(--ws-border); }
+.ws-logo { color: var(--ws-accent); }
+.ws-card { background: var(--ws-panel); border:1px solid var(--ws-border); border-radius: .75rem; }
+.hero h1 { font-weight:800; letter-spacing:-.02em; }
+.text-gradient { background: linear-gradient(90deg,#22d3ee,#818cf8); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.table { --bs-table-bg: transparent; }
+code, pre, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre.evidence { background:#0a1020; border:1px solid var(--ws-border); border-radius:.5rem; padding:.75rem; white-space:pre-wrap; word-break:break-word; }
+.sev-critical { background:#b91c1c; } .sev-high { background:#ea580c; } .sev-medium { background:#ca8a04; color:#111; }
+.sev-low { background:#2563eb; } .sev-info { background:#475569; }
+.st-confirmed { background:#15803d; } .st-potential { background:#b45309; } .st-informational { background:#475569; }
+.st-not_verified { background:#6d28d9; } .st-false_positive { background:#334155; }
+.st-queued { background:#475569; } .st-running { background:#0369a1; } .st-completed { background:#15803d; } .st-failed { background:#b91c1c; } .st-cancelled { background:#92400e; }
+.st-verified, .st-attested { background:#15803d; } .st-pending { background:#92400e; }
+.log-box { max-height: 420px; overflow:auto; background:#0a1020; border:1px solid var(--ws-border); border-radius:.5rem; padding:.75rem; font-size:.82rem; }
+.log-warning { color:#fbbf24; } .log-error { color:#f87171; } .log-info { color:#a5b4c8; }
+.chart-box { position:relative; height:260px; }
+a { color: var(--ws-accent); }
+.form-control, .form-select { background:#0e1627; border-color:var(--ws-border); }
+.break { word-break: break-all; }
+@media (max-width: 576px) { .display-6 { font-size:1.8rem; } }

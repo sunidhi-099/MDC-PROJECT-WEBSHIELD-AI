@@ -1,0 +1,79 @@
+{
+  "trained_at": "2026-12-04T14:41:32.633045+00:00",
+  "data_source": "SYNTHETIC (rule-generated with label noise) - metrics do not represent real-world accuracy",
+  "n_rows": 3989,
+  "n_train": 2991,
+  "n_test": 998,
+  "accuracy": 0.8507014028056112,
+  "majority_baseline_accuracy": 0.4939879759519038,
+  "macro_precision": 0.8323807086056376,
+  "macro_recall": 0.8329493411677378,
+  "macro_f1": 0.831683941018809,
+  "per_class": {
+    "low": {
+      "precision": 0.9098360655737705,
+      "recall": 0.9006085192697769,
+      "f1": 0.9051987767584098,
+      "support": 493
+    },
+    "medium": {
+      "precision": 0.8128491620111732,
+      "recall": 0.7972602739726027,
+      "f1": 0.8049792531120332,
+      "support": 365
+    },
+    "high": {
+      "precision": 0.7222222222222222,
+      "recall": 0.8125,
+      "f1": 0.7647058823529411,
+      "support": 112
+    },
+    "critical": {
+      "precision": 0.8846153846153846,
+      "recall": 0.8214285714285714,
+      "f1": 0.8518518518518519,
+      "support": 28
+    }
+  },
+  "labels": [
+    "low",
+    "medium",
+    "high",
+    "critical"
+  ],
+  "confusion_matrix": [
+    [
+      444,
+      49,
+      0,
+      0
+    ],
+    [
+      44,
+      291,
+      30,
+      0
+    ],
+    [
+      0,
+      18,
+      91,
+      3
+    ],
+    [
+      0,
+      0,
+      5,
+      23
+    ]
+  ],
+  "features": [
+    "category",
+    "asset_type",
+    "exposure",
+    "validation_status",
+    "confidence",
+    "evidence_strength",
+    "impact"
+  ]
+}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status %}
+{% block title %}Targets{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h3 mb-0">Authorized targets</h1><a class="btn btn-info" href="{{ url_for('targets.add') }}">+ Add target</a></div>
+<div class="card ws-card"><div class="card-body">
+{% if targets %}<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Name</th><th>URL</th><th>Authorization</th><th>Scans</th><th></th></tr></thead><tbody>
+{% for t in targets %}<tr><td>{{ t.name }}{% if t.is_lab %} <span class="badge text-bg-secondary">lab</span>{% endif %}</td><td class="break small">{{ t.url }}</td><td>{{ status(t.status) }}</td><td>{{ t.scans.count() }}</td>
+<td class="text-end"><a class="btn btn-sm btn-outline-info" href="{{ url_for('targets.detail', target_id=t.id) }}">Open</a></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="text-secondary mb-0">No targets yet.</p>{% endif %}
+</div></div>
+{% endblock %}

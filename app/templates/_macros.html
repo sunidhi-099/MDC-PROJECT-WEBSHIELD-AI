@@ -1,0 +1,12 @@
+{% macro sev(s) %}<span class="badge sev-{{ s }}">{{ s|upper }}</span>{% endmacro %}
+{% macro status(s) %}<span class="badge st-{{ s }}">{{ s|replace('_',' ') }}</span>{% endmacro %}
+{% macro stat(label, value, hint='') %}
+<div class="col-6 col-lg-3"><div class="card ws-card h-100"><div class="card-body"><div class="text-secondary small text-uppercase">{{ label }}</div><div class="display-6 fw-semibold">{{ value }}</div>{% if hint %}<div class="small text-secondary">{{ hint }}</div>{% endif %}</div></div></div>
+{% endmacro %}
+{% macro scan_tabs(scan, active) %}
+<ul class="nav nav-tabs mb-3">
+  {% for key, label, ep in [('progress','Progress','scans.progress'),('assets','Assets','scans.assets'),('findings','Findings','scans.findings'),('risk','AI risk analysis','scans.risk'),('logs','Agent log','scans.logs')] %}
+  <li class="nav-item"><a class="nav-link {{ 'active' if active==key }}" href="{{ url_for(ep, scan_id=scan.id) }}">{{ label }}</a></li>
+  {% endfor %}
+</ul>
+{% endmacro %}

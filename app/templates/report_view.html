@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import sev, status %}
+{% block title %}{{ rep.report_uid }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3"><h1 class="h3 mb-0">Report {{ rep.report_uid }}</h1>
+  <div class="d-flex gap-2"><a class="btn btn-info" href="{{ url_for('scans.report_download', report_id=rep.id, fmt='pdf') }}">Download PDF</a><a class="btn btn-outline-secondary" href="{{ url_for('scans.report_download', report_id=rep.id, fmt='json') }}">Download JSON</a></div></div>
+{% set sc = data.scan %}
+<div class="card ws-card mb-3"><div class="card-body"><dl class="row small mb-0">
+  <dt class="col-sm-3">Scan ID</dt><dd class="col-sm-9">{{ sc.scan_uid }}</dd><dt class="col-sm-3">Target</dt><dd class="col-sm-9 break">{{ sc.target_url }}</dd>
+  <dt class="col-sm-3">Authorization</dt><dd class="col-sm-9">{{ sc.authorization }}</dd><dt class="col-sm-3">Scope</dt><dd class="col-sm-9">{{ sc.scope }}</dd>
+  <dt class="col-sm-3">Started / finished (UTC)</dt><dd class="col-sm-9">{{ sc.started_at }} / {{ sc.finished_at }}</dd><dt class="col-sm-3">Status</dt><dd class="col-sm-9">{{ status(sc.status) }}</dd></dl></div></div>
+<div class="card ws-card mb-3"><div class="card-body"><h2 class="h5">Executive summary</h2><p>{{ data.executive_summary }}</p>
+  <div class="d-flex flex-wrap gap-2">{% for k in ['critical','high','medium','low','info'] %}<span class="badge sev-{{ k }}">{{ k|upper }}: {{ data.severity_distribution.get(k, 0) }}</span>{% endfor %}</div></div></div>
+<div class="card ws-card mb-3"><div class="card-body"><h2 class="h5">Findings</h2>
+{% for f in data.findings %}<div class="border-top border-secondary-subtle pt-3 mt-3"><h3 class="h6">{{ sev(f.severity) }} {{ f.title }} <span class="small text-secondary">{{ f.finding_id }} · {{ f.verification_status|replace('_',' ') }} · conf {{ f.confidence }}</span></h3>
+<p class="small break mb-1">{{ f.target_url }}{% if f.parameter %} · param <code>{{ f.parameter }}</code>{% endif %}</p><pre class="evidence mono small">{{ f.evidence }}</pre><p class="small mb-0"><strong>Fix:</strong> {{ f.remediation }}</p></div>{% else %}<p class="text-secondary">No findings.</p>{% endfor %}</div></div>
+<div class="card ws-card mb-3"><div class="card-body"><h2 class="h5">Limitations</h2><ul class="small mb-0">{% for l in data.limitations %}<li>{{ l }}</li>{% endfor %}</ul></div></div>
+<div class="card ws-card"><div class="card-body"><h2 class="h5">Conclusion</h2><p class="mb-0">{{ data.conclusion }}</p></div></div>
+{% endblock %}

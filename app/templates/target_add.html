@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Add target{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Add target</h1>
+<div class="row"><div class="col-lg-7">
+<div class="card ws-card"><div class="card-body p-4">
+<form method="post" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="mb-3"><label class="form-label" for="url">Website URL</label><input class="form-control" id="url" name="url" type="url" placeholder="https://example.com" required value="{{ request.form.get('url','') }}"><div class="form-text">http or https only. Internal/private addresses are rejected on the deployed scanner.</div></div>
+  <div class="mb-3"><label class="form-label" for="name">Friendly name (optional)</label><input class="form-control" id="name" name="name" maxlength="120" value="{{ request.form.get('name','') }}"></div>
+  <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="sub" name="allow_subdomains"><label class="form-check-label" for="sub">Include subdomains in scope</label></div>
+  <div class="mb-3"><label class="form-label" for="extra">Extra authorized domains (comma separated)</label><input class="form-control" id="extra" name="extra_domains" placeholder="api.example.com"><div class="form-text">Only domains you also own or are authorized to test.</div></div>
+  <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="auth" name="confirm_authorized" required><label class="form-check-label" for="auth">I confirm that I own this website or have <strong>explicit written permission</strong> to run security tests against it.</label></div>
+  <button class="btn btn-info">Add target</button>
+</form></div></div></div>
+<div class="col-lg-5 mt-3 mt-lg-0"><div class="card ws-card"><div class="card-body"><h2 class="h6">What happens next?</h2><ol class="small text-secondary mb-0"><li>The URL is validated (scheme, DNS, SSRF rules).</li><li>You receive a verification token to publish on the site.</li><li>Only after verification (or a recorded authorization statement) can you scan.</li></ol></div></div></div>
+</div>
+{% endblock %}

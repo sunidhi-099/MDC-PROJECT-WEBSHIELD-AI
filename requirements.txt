@@ -1,0 +1,28 @@
+# Core web stack
+Flask==3.1.3
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.0.36
+Flask-Login==0.6.3
+Flask-WTF==1.2.2
+Flask-Migrate==4.0.7
+Werkzeug==3.1.9
+Jinja2==3.1.6
+python-dotenv==1.2.3
+# Crawler
+requests==2.34.2
+beautifulsoup4==4.15.0
+# AI / ML
+scikit-learn==1.9.1
+pandas==3.0.5
+numpy==2.5.3
+joblib==1.6.0
+langgraph==0.6.11
+# Reports
+reportlab==5.0.1
+# Deployment
+gunicorn==23.0.0
+psycopg2-binary==2.9.10
+# Testing
+pytest==9.1.1
+# Optional Streamlit Cloud UI
+streamlit>=1.40.0

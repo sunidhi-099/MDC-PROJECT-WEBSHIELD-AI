@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "_macros.html" import scan_tabs %}
+{% block title %}Agent log · {{ scan.scan_uid }}{% endblock %}
+{% block content %}
+<h1 class="h3">{{ scan.scan_uid }} · Agent execution log</h1>
+{{ scan_tabs(scan, 'logs') }}
+<p class="small text-secondary">Engine: <strong>{{ scan.engine or 'n/a' }}</strong>. Every node decision and every skipped check is recorded here (this is also the scan audit trail).</p>
+<div class="log-box mono">{% for l in logs %}<div class="log-{{ l.level }}">[{{ l.created_at.strftime('%Y-%m-%d %H:%M:%S') }}] <b>{{ l.node }}</b> {{ l.level|upper }} {{ l.message }}</div>{% else %}<span class="text-secondary">No log entries.</span>{% endfor %}</div>
+{% endblock %}

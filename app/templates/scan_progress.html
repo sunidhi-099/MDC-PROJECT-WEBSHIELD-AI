@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status, scan_tabs %}
+{% block title %}{{ scan.scan_uid }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+  <h1 class="h3 mb-0">{{ scan.scan_uid }} <span id="scan-status" class="badge st-{{ scan.status }}">{{ scan.status }}</span></h1>
+  <div id="scan-actions" class="d-flex gap-2">
+    {% if scan.is_active %}<form method="post" action="{{ url_for('scans.cancel', scan_id=scan.id) }}" data-confirm="Cancel this scan?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-danger">Cancel scan</button></form>
+    {% else %}<form method="post" action="{{ url_for('scans.make_report', scan_id=scan.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-info">Generate report</button></form>{% endif %}
+  </div>
+</div>
+<p class="text-secondary break">{{ scan.target.url }}</p>
+{{ scan_tabs(scan, 'progress') }}
+<div id="scan-live" data-scan-id="{{ scan.id }}" data-status="{{ scan.status }}">
+  <div class="card ws-card mb-3"><div class="card-body">
+    <div class="d-flex justify-content-between small text-secondary mb-1"><span>Stage: <span id="scan-stage">{{ scan.stage }}</span></span><span>{{ scan.requests_made or 0 }} requests</span></div>
+    <div class="progress" role="progressbar" aria-label="Scan progress" aria-valuenow="{{ scan.progress }}" aria-valuemin="0" aria-valuemax="100"><div id="scan-bar" class="progress-bar bg-info" style="width: {{ scan.progress }}%">{{ scan.progress }}%</div></div>
+    {% if scan.error %}<div class="alert alert-danger mt-3 mb-0">{{ scan.error }}</div>{% endif %}
+    {% if scan.summary %}<hr><h2 class="h6">AI prioritization summary</h2><p class="mb-0">{{ scan.summary }}</p>{% endif %}
+  </div></div>
+  <div class="card ws-card"><div class="card-body"><h2 class="h6">Agent execution log</h2>
+    <div id="log-box" class="log-box mono" aria-live="polite">{% if not scan.is_active %}{% for l in logs %}<div class="log-{{ l.level }}">[{{ l.created_at.strftime('%H:%M:%S') }}] <b>{{ l.node }}</b> {{ l.message }}</div>{% endfor %}{% endif %}</div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/confirm.js') }}"></script>{% endblock %}
